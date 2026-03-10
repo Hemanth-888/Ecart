@@ -25,17 +25,17 @@ const Cart = () => {
   }
 
   return (
-    <div className="max-w-4xl mx-auto">
+    <div className="max-w-4xl mx-auto px-4">
       <h1 className="text-3xl font-bold mb-6">Shopping Cart</h1>
       <div className="bg-white rounded-lg shadow-md p-6">
         {state.items.map((item) => (
-          <div key={item.product.id} className="flex items-center border-b py-4 last:border-b-0">
-            <img src={item.product.image} alt={item.product.name} className="w-20 h-20 object-cover rounded mr-4" />
-            <div className="flex-1">
+          <div key={item.product.id} className="flex flex-col sm:flex-row items-center border-b py-4 last:border-b-0">
+            <img src={item.product.image} alt={item.product.name} className="w-20 h-20 object-cover rounded mr-0 sm:mr-4 mb-2 sm:mb-0" />
+            <div className="flex-1 text-center sm:text-left">
               <h3 className="text-lg font-semibold">{item.product.name}</h3>
               <p className="text-gray-600">${item.product.price}</p>
             </div>
-            <div className="flex items-center space-x-2">
+            <div className="flex items-center space-x-2 mt-2 sm:mt-0">
               <button
                 onClick={() => updateQuantity(item.product.id, item.quantity - 1)}
                 className="p-1 rounded bg-gray-200 hover:bg-gray-300"
@@ -50,12 +50,12 @@ const Cart = () => {
                 <Plus className="h-4 w-4" />
               </button>
             </div>
-            <div className="ml-4 text-lg font-semibold">
+            <div className="ml-0 sm:ml-4 text-lg font-semibold mt-2 sm:mt-0">
               ${(item.product.price * item.quantity).toFixed(2)}
             </div>
             <button
               onClick={() => removeItem(item.product.id)}
-              className="ml-4 p-2 text-red-500 hover:text-red-700"
+              className="ml-0 sm:ml-4 mt-2 sm:mt-0 p-2 text-red-500 hover:text-red-700"
             >
               <Trash2 className="h-5 w-5" />
             </button>

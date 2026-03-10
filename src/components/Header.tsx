@@ -10,12 +10,12 @@ const Header = () => {
 
   return (
     <header className="bg-white shadow-md">
-      <div className="container mx-auto px-4 py-4 flex justify-between items-center">
+      <div className="container mx-auto px-4 py-4 flex flex-col sm:flex-row justify-between items-center">
         <Link to="/" className="flex items-center space-x-2 text-2xl font-bold text-gray-800">
           <Store className="h-8 w-8" />
           <span>E-Shop</span>
         </Link>
-        <nav className="flex items-center space-x-6">
+        <nav className="flex flex-col sm:flex-row items-center space-y-2 sm:space-y-0 sm:space-x-6">
           <Link to="/" className="text-gray-600 hover:text-gray-800">Home</Link>
           <Link to="/cart" className="relative text-gray-600 hover:text-gray-800">
             <ShoppingCart className="h-6 w-6" />
